@@ -18,3 +18,8 @@ Add artifactory to your toolchain and store build artifacts in your artifactory 
 * Replication
 * High Availability
 * Advanced CI Server integration with build tools
+
+# how to integrate jfrog with jenkins
+
+- We need to install jfrog plugin in jenkins
+- configure jfrog in jenkins in configure system by giving url of jfrog and server id can be antyhing
