@@ -7,3 +7,7 @@
 
 ## Command to list all the repositories of an artifactory
 `curl -u admin:Password1 -X GET "https://artifactory-west.keu.logistics.corp/artifactory/api/repositories" | jq -r '.[].key'`
+
+## Command to list the folders of repository
+
+`curl -u admin:Password1 -X GET "https://artifactory-west.keu.logistics.corp/artifactory/api/storage/libs-snapshot-local" | jq '.children[] | select(.folder == true) | .uri'`
