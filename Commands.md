@@ -11,3 +11,7 @@
 ## Command to list the folders of repository
 
 `curl -u admin:Password1 -X GET "https://artifactory-west.keu.logistics.corp/artifactory/api/storage/libs-snapshot-local" | jq '.children[] | select(.folder == true) | .uri'`
+
+## Command to list all the files in a repository by going inside each and every folder.
+
+`curl -u admin:Password1 -X GET "https://artifactory-west.keu.logistics.corp/artifactory/api/storage/libs-snapshot-local?list&deep=1" | jq -r '.files[] | "\(.uri)\t\(.size)"' `
