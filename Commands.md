@@ -15,3 +15,10 @@
 ## Command to list all the files and its sizes in a repository by going inside each and every folder.
 
 `curl -u admin:Password1 -X GET "https://artifactory-west.keu.logistics.corp/artifactory/api/storage/libs-snapshot-local?list&deep=1" | jq -r '.files[] | "\(.uri)\t\(.size)"' `
+
+
+##  Commands to list the sizes of sub folders in descending order
+
+* `curl -u admin:Password1 "https://artifactory.logistics.corp/artifactory/api/storage/docker-repo-local/" | jq '.children[] | select(.folder == true) | .uri'| tr -d '\"'  > test123`
+* `for id in $(cat test123) ; do echo -n "$id\t" ; curl -u admin:Password1 "https://artifactory.logistics.corp/artifactory/api/storage/docker-repo-local$id?list&deep=1" -s | jq -c '[.files[].size] | add' | numfmt --to=iec ; done >> test124`
+* `sort -k2 -rh test124 `
